@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+[Unit]
+Description=aa-dpi: remake the copies when waze-on-cluster writes a new /run/aapd.conf
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/node /var/opt/aa-dpi/current/aa-dpi.js start
+TimeoutStartSec=20

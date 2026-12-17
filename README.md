@@ -7,6 +7,7 @@ reconnects once. Uninstall it and restart the head unit to go back.
 
 How: aapd (the car's Android Auto receiver) takes the density from `REPORTED_SCREEN_DENSITY` in `/etc/aapd.conf`
 (`SCREENS/MAIN_DISPLAY/CODEC_DEFINITION`). With waze-on-cluster installed, aapd reads waze-on-cluster's copy
-`/run/aapd.conf` instead. A drop-in for aapd.service runs `aa-dpi.js prepare` as root before each start: it writes
-copies of both with only the main display's density scaled, to `/run/aa-dpi`, and they are bind-mounted for aapd
-only. The car's files and waze-on-cluster's copy are not changed.
+`/run/aapd.conf` instead. `aa-dpi.service` (before aapd at boot) writes copies of both with only the main display's
+density scaled to `/run/aa-dpi`, and a runtime drop-in for aapd.service that bind-mounts them for aapd only, listing
+only binds whose files exist (systemd 237 fails the start on a missing bind target). `aa-dpi-refresh.path` remakes the
+copies when waze-on-cluster writes a new `/run/aapd.conf`. The car's files and waze-on-cluster's copy are not changed.

@@ -1,11 +1,16 @@
 # SPDX-License-Identifier: MIT
 [Unit]
-Description=aa-dpi: Android Auto with a lower main-display density (the work is in aapd's drop-in 60-aa-dpi.conf)
+Description=aa-dpi: copies of aapd's config with a lower main-display density, and aapd's runtime drop-in for them
+# after waze-on-cluster's boot recovery has written its copy /run/aapd.conf (when it arms), before aapd starts
+After=local-fs.target waze-on-cluster-boot.service waze-on-cluster-aa-boot.service
+Before=aapd.service
 
 [Service]
 Type=oneshot
 RemainAfterExit=yes
-ExecStart=/bin/true
+ExecStart=/usr/bin/node /var/opt/aa-dpi/current/aa-dpi.js start
+ExecStopPost=/usr/bin/node /var/opt/aa-dpi/current/aa-dpi.js stop
+TimeoutStartSec=20
 
 [Install]
 WantedBy=multi-user.target

@@ -17,8 +17,8 @@ const end = Date.now() + 40000;
     if (!started && Date.now() < end) return setTimeout(wait, 1000);
     setTimeout(() => {
         const p = pidOf();
-        P('aa-dpi 0.3.0 check ' + new Date().toISOString() + ', aapd pid ' + before + ' -> ' + p);
-        P('prepare: ' + (rd('/run/aa-dpi/prepare.log') || 'did not run'));
+        P('aa-dpi 0.3.1 check ' + new Date().toISOString() + ', aapd pid ' + before + ' -> ' + p);
+        P('start: ' + (rd('/run/aa-dpi/prepare.log') || 'did not run'));
         P('aapd sees /etc/aapd.conf: ' + mainDens(rd('/proc/' + p + '/root/etc/aapd.conf')));
         P('aapd sees /run/aapd.conf (waze-on-cluster copy, what it really reads when present): ' + mainDens(rd('/proc/' + p + '/root/run/aapd.conf')));
         P('host /run/aapd.conf: ' + mainDens(rd('/run/aapd.conf')));

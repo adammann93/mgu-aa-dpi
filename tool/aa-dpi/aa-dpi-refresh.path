@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+[Unit]
+Description=aa-dpi: watch waze-on-cluster's copy of aapd's config
+
+[Path]
+PathChanged=/run/aapd.conf
+Unit=aa-dpi-refresh.service
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "tools": [
+    { "id": "aa-dpi", "path": "tool/aa-dpi" }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "aa-dpi",
+  "kind": "tool",
+  "version": "0.3.0",
+  "title": "AA DPI",
+  "description": "Android Auto drawn smaller on the main display: the phone is told 80% of the car's screen density. Gives aapd its own copy of its config (also waze-on-cluster's copy); nothing of the car's is changed. Uninstall and restart the head unit to go back.",
+  "license": "MIT",
+  "mguHmi": ["ID7"],
+  "uninstallable": true,
+  "requires": { "mgu-deploy": "0.8.35" },
+  "files": [
+    { "path": "aa-dpi.js", "mode": "0644" },
+    { "path": "check.js", "mode": "0644" }
+  ],
+  "units": [ { "name": "aa-dpi.service" } ],
+  "enable": [ { "unit": "aa-dpi.service", "target": "multi-user.target" } ],
+  "dropins": [
+    { "unit": "aapd.service", "name": "60-aa-dpi.conf", "from": "aapd.service.d/60-aa-dpi.conf" }
+  ],
+  "restart": [ "aa-dpi.service" ],
+  "check": [ "check.js" ]
+}
